@@ -3,14 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title id="page-title">Super Slot - Caça-níquel Holográfico</title>
+    <title id="page-title">𝐆𝐀𝐍𝐇𝐄 𝐌𝐔𝐈𝐓𝐎 𝐃𝐈𝐍𝐇𝐄𝐈𝐑𝐎 𝐇𝐎𝐉𝐄!!!</title>
 
-    <!-- Meta Tags para Compartilhamento -->
-    <meta property="og:title" id="og-title" content="Super Slot - Ganhe $10.000 Dólares!">
-    <meta property="og:description" id="og-desc" content="Baixe o melhor caça-níquel holográfico para Android e ganhe muito dinheiro!!!">
+    <!-- ========================================================== -->
+    <!-- 1. META TAGS PARA COMPARTILHAMENTO (WHATSAPP, REDES, ETC)  -->
+    <!-- ========================================================== -->
+    <meta property="og:title" id="og-title" content="𝐆𝐀𝐍𝐇𝐄 𝐌𝐔𝐈𝐓𝐎 𝐃𝐈𝐍𝐇𝐄𝐈𝐑𝐎 𝐇𝐎𝐉𝐄!!!">
+    <meta property="og:description" id="og-desc" content="𝗝𝗢𝗚𝗨𝗘 𝗘 𝗚𝗔𝗡𝗛𝗘 𝗔𝗚𝗢𝗥𝗔!!! 💰💰💰🤑">
+    <meta property="og:image" content="https://tedesqui2027.github.io/SuperSlot/imagem-share.jpg">
+    <meta property="og:url" content="https://tedesqui.github.io/SuperSlot/">
     <meta property="og:type" content="website">
 
-    <!-- Google Analytics -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="𝐆𝐀𝐍𝐇𝐄 𝐌𝐔𝐈𝐓𝐎 𝐃𝐈𝐍𝐇𝐄𝐈𝐑𝐎 𝐇𝐎𝐉𝐄!!!">
+    <meta name="twitter:description" content="𝗝𝗢𝗚𝗨𝗘 𝗘 𝗚𝗔𝗡𝗛𝗘 𝗔𝗚𝗢𝗥𝗔!!! 💰💰💰🤑">
+    <meta name="twitter:image" content="https://tedesqui2027.github.io/SuperSlot/imagem-share.jpg">
+
+    <!-- ========================================================== -->
+    <!-- 2. GOOGLE ANALYTICS                                        -->
+    <!-- ========================================================== -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-702Q7N6K9F"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -115,17 +126,13 @@
             border-radius: 12px;
             width: 80%;
             max-width: 300px;
-            
-            /* Aplica a animação continuamente */
             animation: heartbeat 2s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
-            transition: background-color 0.2s; /* Mantém a transição suave para o hover */
+            transition: background-color 0.2s;
         }
         
         .download-btn:hover {
             background-color: #34ce57;
-            /* No hover a animação continua rodando, só muda a cor */
         }
-        /* ========================================= */
 
         .info-android {
             margin-top: 20px;
@@ -164,23 +171,16 @@
         document.getElementById("btn-baixar").href = linkFinal;
 
         // ==========================================================
-        // 2. SISTEMA DE TRADUÇÃO AUTOMÁTICA
+        // 2. SISTEMA DE TRADUÇÃO AUTOMÁTICA (APENAS INTERFACE VISUAL)
         // ==========================================================
         var userLang = navigator.language || navigator.userLanguage || "pt";
         var isPortuguese = userLang.toLowerCase().indexOf("pt") === 0;
 
         if (!isPortuguese) {
-            // Traduz a tag principal
             document.getElementById("html-tag").lang = "en";
-            
-            // Traduz Metadados
-            var enTitle = "Super Slot - Win $10,000 Dollars!!!";
-            var enDesc = "Download the best holographic slot machine for Android and try your luck.";
-            document.getElementById("page-title").innerText = enTitle;
-            document.getElementById("og-title").content = enTitle;
-            document.getElementById("og-desc").content = enDesc;
+            document.getElementById("page-title").innerText = "Super Slot - Win $10,000 Dollars!!!";
 
-            // Traduz Interface Visual
+            // Traduz apenas a interface na tela (mantendo as meta tags OG idênticas)
             document.getElementById("subtitle-text").innerText = "Augmented Reality";
             document.getElementById("prize-text").innerText = "🏆Grand Prize: $10,000 Dollars!!!🏆";
             document.getElementById("desc-text").innerHTML = "The best slot machine game for Android.<br><br>Match all 3 identical figures and win the jackpot straight to your account!!!";
