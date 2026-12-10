@@ -31,29 +31,19 @@
     </script>
 
     <!-- ========================================================== -->
-    <!-- 3. ONESIGNAL SDK V16 (USANDO WORKER NA RAIZ DO DOMÍNIO)    -->
+    <!-- 3. ONESIGNAL SDK V16 (WORKER NA RAIZ tedesqui.github.io)   -->
     <!-- ========================================================== -->
     <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
     <script>
         window.OneSignalDeferred = window.OneSignalDeferred || [];
         OneSignalDeferred.push(async function(OneSignal) {
-            try {
-                await OneSignal.init({
-                    appId: "eec583ee-d4b1-4e10-a665-a73ba7dce2c8",
-                    safari_web_id: "web.onesignal.auto.3431b9a6-8377-4186-9b23-bf65dbb4a731"
-                });
+            await OneSignal.init({
+                appId: "eec583ee-d4b1-4e10-a665-a73ba7dce2c8",
+                safari_web_id: "web.onesignal.auto.3431b9a6-8377-4186-9b23-bf65dbb4a731"
+            });
 
-                if (Notification.permission === "granted") {
-                    await OneSignal.User.PushSubscription.optIn();
-                }
-
-                OneSignal.User.PushSubscription.addEventListener("change", function(event) {
-                    if (event.current && event.current.id) {
-                        alert("SUCESSO! Inscrito registrado!\nID OneSignal: " + event.current.id);
-                    }
-                });
-            } catch (err) {
-                alert("Erro OneSignal init: " + (err && err.message ? err.message : err));
+            if (Notification.permission === "granted" && !OneSignal.User.PushSubscription.optedIn) {
+                await OneSignal.User.PushSubscription.optIn();
             }
         });
     </script>
