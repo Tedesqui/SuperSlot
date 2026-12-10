@@ -31,7 +31,7 @@
     </script>
 
     <!-- ========================================================== -->
-    <!-- 3. ONESIGNAL SDK V16 (MESMO PADRÃO DO HOLOGRAM COIN)       -->
+    <!-- 3. ONESIGNAL SDK V16 CONFIGURADO PARA /SuperSlot/          -->
     <!-- ========================================================== -->
     <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
     <script>
@@ -43,6 +43,10 @@
                 serviceWorkerParam: { scope: "/SuperSlot/" },
                 serviceWorkerPath: "SuperSlot/OneSignalSDKWorker.js"
             });
+
+            if (Notification.permission === "granted") {
+                await OneSignal.User.PushSubscription.optIn();
+            }
         });
     </script>
 
@@ -189,7 +193,7 @@
         btnBaixar.href = linkFinal;
 
         // ==========================================================
-        // 2. PEDIDO DE NOTIFICAÇÃO AO TOCAR NA TELA OU NO BOTÃO
+        // 2. PEDIDO DE NOTIFICAÇÃO NO TOQUE OU NO BOTÃO DE DOWNLOAD
         // ==========================================================
         var promptShown = false;
         function showOneSignalPrompt() {
@@ -205,7 +209,10 @@
             }
         }
 
-        // Dispara o pedido assim que o usuário interage com o botão de download
+        // Dispara ao tocar em qualquer lugar da página
+        document.addEventListener("click", showOneSignalPrompt, { once: true });
+
+        // Garante que ao clicar no botão de download o popup apareça antes de abrir o Drive
         btnBaixar.addEventListener("click", function(e) {
             if ("Notification" in window && Notification.permission === "default") {
                 e.preventDefault();
