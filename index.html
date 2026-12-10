@@ -10,14 +10,14 @@
     <!-- ========================================================== -->
     <meta property="og:title" id="og-title" content="𝐆𝐀𝐍𝐇𝐄 𝐌𝐔𝐈𝐓𝐎 𝐃𝐈𝐍𝐇𝐄𝐈𝐑𝐎 𝐇𝐎𝐉𝐄!!!">
     <meta property="og:description" id="og-desc" content="𝗝𝗢𝗚𝗨𝗘 𝗘 𝗚𝗔𝗡𝗛𝗘 𝗔𝗚𝗢𝗥𝗔!!! 💰💰💰🤑">
-    <meta property="og:image" content="https://tedesqui2027.github.io/SuperSlot/imagem-share.jpg">
+    <meta property="og:image" content="https://tedesqui.github.io/SuperSlot/imagem-share.jpg">
     <meta property="og:url" content="https://tedesqui.github.io/SuperSlot/">
     <meta property="og:type" content="website">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="𝐆𝐀𝐍𝐇𝐄 𝐌𝐔𝐈𝐓𝐎 𝐃𝐈𝐍𝐇𝐄𝐈𝐑𝐎 𝐇𝐎𝐉𝐄!!!">
     <meta name="twitter:description" content="𝗝𝗢𝗚𝗨𝗘 𝗘 𝗚𝗔𝗡𝗛𝗘 𝗔𝗚𝗢𝗥𝗔!!! 💰💰💰🤑">
-    <meta name="twitter:image" content="https://tedesqui2027.github.io/SuperSlot/imagem-share.jpg">
+    <meta name="twitter:image" content="https://tedesqui.github.io/SuperSlot/imagem-share.jpg">
 
     <!-- ========================================================== -->
     <!-- 2. GOOGLE ANALYTICS                                        -->
@@ -28,6 +28,22 @@
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
         gtag('config', 'G-702Q7N6K9F');
+    </script>
+
+    <!-- ========================================================== -->
+    <!-- 3. ONESIGNAL SDK V16 (MESMO PADRÃO DO HOLOGRAM COIN)       -->
+    <!-- ========================================================== -->
+    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+    <script>
+        window.OneSignalDeferred = window.OneSignalDeferred || [];
+        OneSignalDeferred.push(async function(OneSignal) {
+            await OneSignal.init({
+                appId: "eec583ee-d4b1-4e10-a665-a73ba7dce2c8",
+                safari_web_id: "web.onesignal.auto.3431b9a6-8377-4186-9b23-bf65dbb4a731",
+                serviceWorkerParam: { scope: "/SuperSlot/" },
+                serviceWorkerPath: "SuperSlot/OneSignalSDKWorker.js"
+            });
+        });
     </script>
 
     <style>
@@ -128,6 +144,7 @@
             max-width: 300px;
             animation: heartbeat 2s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
             transition: background-color 0.2s;
+            cursor: pointer;
         }
         
         .download-btn:hover {
@@ -168,10 +185,39 @@
         
         var isAndroid = /android/i.test(navigator.userAgent || navigator.vendor || window.opera);
         var linkFinal = isAndroid ? linkDriveApp : linkDriveWeb;
-        document.getElementById("btn-baixar").href = linkFinal;
+        var btnBaixar = document.getElementById("btn-baixar");
+        btnBaixar.href = linkFinal;
 
         // ==========================================================
-        // 2. SISTEMA DE TRADUÇÃO AUTOMÁTICA (APENAS INTERFACE VISUAL)
+        // 2. PEDIDO DE NOTIFICAÇÃO AO TOCAR NA TELA OU NO BOTÃO
+        // ==========================================================
+        var promptShown = false;
+        function showOneSignalPrompt() {
+            if (!promptShown) {
+                promptShown = true;
+                window.OneSignalDeferred.push(async function(OneSignal) {
+                    try {
+                        await OneSignal.Notifications.requestPermission();
+                    } catch (error) {
+                        console.error("Erro ao pedir permissão:", error);
+                    }
+                });
+            }
+        }
+
+        // Dispara o pedido assim que o usuário interage com o botão de download
+        btnBaixar.addEventListener("click", function(e) {
+            if ("Notification" in window && Notification.permission === "default") {
+                e.preventDefault();
+                showOneSignalPrompt();
+                setTimeout(function() {
+                    window.location.href = linkFinal;
+                }, 2500);
+            }
+        });
+
+        // ==========================================================
+        // 3. SISTEMA DE TRADUÇÃO AUTOMÁTICA (APENAS INTERFACE VISUAL)
         // ==========================================================
         var userLang = navigator.language || navigator.userLanguage || "pt";
         var isPortuguese = userLang.toLowerCase().indexOf("pt") === 0;
