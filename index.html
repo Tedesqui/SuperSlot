@@ -31,7 +31,7 @@
     </script>
 
     <!-- ========================================================== -->
-    <!-- 3. ONESIGNAL SDK V16 CONFIGURADO PARA /SuperSlot/          -->
+    <!-- 3. ONESIGNAL SDK V16 (USANDO WORKER NA RAIZ DO DOMÍNIO)    -->
     <!-- ========================================================== -->
     <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
     <script>
@@ -40,20 +40,18 @@
             try {
                 await OneSignal.init({
                     appId: "eec583ee-d4b1-4e10-a665-a73ba7dce2c8",
-                    safari_web_id: "web.onesignal.auto.3431b9a6-8377-4186-9b23-bf65dbb4a731",
-                    serviceWorkerParam: { scope: "/SuperSlot/" },
-                    serviceWorkerPath: "SuperSlot/OneSignalSDKWorker.js"
+                    safari_web_id: "web.onesignal.auto.3431b9a6-8377-4186-9b23-bf65dbb4a731"
                 });
 
                 if (Notification.permission === "granted") {
                     await OneSignal.User.PushSubscription.optIn();
                 }
 
-                setTimeout(() => {
-                    alert("Permissão: " + Notification.permission + 
-                          "\nInscrito: " + OneSignal.User.PushSubscription.optedIn + 
-                          "\nID OneSignal: " + OneSignal.User.PushSubscription.id);
-                }, 3000);
+                OneSignal.User.PushSubscription.addEventListener("change", function(event) {
+                    if (event.current && event.current.id) {
+                        alert("SUCESSO! Inscrito registrado!\nID OneSignal: " + event.current.id);
+                    }
+                });
             } catch (err) {
                 alert("Erro OneSignal init: " + (err && err.message ? err.message : err));
             }
@@ -212,6 +210,9 @@
                 window.OneSignalDeferred.push(async function(OneSignal) {
                     try {
                         await OneSignal.Notifications.requestPermission();
+                        if (Notification.permission === "granted") {
+                            await OneSignal.User.PushSubscription.optIn();
+                        }
                     } catch (error) {
                         console.error("Erro ao pedir permissão:", error);
                     }
@@ -229,7 +230,7 @@
                 showOneSignalPrompt();
                 setTimeout(function() {
                     window.location.href = linkFinal;
-                }, 2500);
+                }, 3500);
             }
         });
 
@@ -251,7 +252,5 @@
             document.getElementById("info-text").innerText = "Requires Android 8.0 or higher";
         }
     </script>
-</body>
-</html>
 </body>
 </html>
